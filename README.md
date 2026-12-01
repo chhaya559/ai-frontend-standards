@@ -19,11 +19,22 @@ Afterwards: fix any `<fill in>` items in `ai-standards/PROJECT.md`, commit, and 
 
 Options for scripts/CI: `--yes` (accept defaults), `--tools=claude,cursor`, `--react-native=y|n`, `--styling=css|tailwind|both`, `--ref=<tag>`.
 **Update:** run the same command again. Rule files are refreshed; your `PROJECT.md` is kept.
+**After installing more packages:** run it with `--refresh` (`curl ... | bash -s -- --refresh`). It updates the detected Stack and Commands in `PROJECT.md`, keeps your other sections and earlier choices, and removes files the kit no longer ships.
 
 <details><summary>Manual install (no script)</summary>
 
 Copy `AGENTS.md` and `ai-standards/` into your project root, plus the pointer file for your tool (`CLAUDE.md`, `.cursor/rules/frontend-standards.mdc`, `.github/copilot-instructions.md` or `.windsurfrules`; Codex and Antigravity need none). Append the pointer line instead of overwriting existing files. Fill in `ai-standards/PROJECT.md`, delete unused rule files and their rows in the `AGENTS.md` table.
 </details>
+
+## Defaults the kit enforces
+
+Set in the "Non-negotiables" block of `AGENTS.md`; change them there if your team differs.
+- **No hardcoded UI text in any file.** Text a user sees or hears (labels, buttons, placeholders, `aria-label`, `alt`, toasts, user-facing errors) comes from the project's strings source, in whatever form that source already uses. Logs, developer-only errors, test descriptions and code identifiers are not covered. If the project has no strings source, the AI asks once whether to use locales (i18n) or a plain strings file and proposes a layout, creates only what you approve, then records the choice in `PROJECT.md`.
+- **Tests go in `src/__tests__/`, mirroring the source tree.** The AI creates the folder if it's missing; `PROJECT.md` can record a different existing location, which the AI then follows.
+- **No commits.** The AI never commits, pushes or opens a PR unless you explicitly ask in that message. Read-only git is fine.
+- Tests for changed behaviour, no `any`, no new dependency without asking first.
+
+`install.sh` detects an existing i18n library, strings file or tests folder and records it in `PROJECT.md`.
 
 ## How it works
 
@@ -44,7 +55,7 @@ AGENTS.md                 always loaded: principles, approval policy, index
 CLAUDE.md, .windsurfrules, .github/copilot-instructions.md, .cursor/rules/   pointers
 ai-standards/
   PROJECT.md              your project facts (fill in)
-  core/                   approval examples, project understanding, engineering principles
+  core/                   approval examples, project understanding
   languages/ frameworks/ state/ styling/ architecture/ quality/ tooling/   technology rules
   workflows/              new-feature, new-component, api-integration, bug-fix, refactor, code-review
 ```

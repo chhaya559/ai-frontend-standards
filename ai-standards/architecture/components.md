@@ -9,7 +9,7 @@ Search the design system / shared components before building. Use existing Butto
 - Public API small and typed. Prefer composition (`children`, slots, compound components) over many boolean/config props.
 - Extend native element props (`ComponentPropsWithoutRef`), forward `ref` when wrapping inputs/buttons if the project's React version/pattern needs it.
 - Don't create a shared component for one use; start local, promote on the second real use.
-- Co-locate styles, tests, and types with the component per project layout; follow its naming and export style.
+- Keep styles and types with the component per project layout; tests go in the test folder (see `AGENTS.md`). Follow the project's naming and export style.
 
 ## UI states
 Every data-driven component handles loading, empty, error, and disabled states.

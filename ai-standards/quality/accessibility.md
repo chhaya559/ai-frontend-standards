@@ -4,7 +4,7 @@
 - Everything operable by keyboard: logical tab order, visible focus, no traps; Esc closes overlays.
 - Modals/menus: move focus in, trap it, restore it on close; use existing accessible primitives.
 - Every interactive element and input has an accessible name; icon-only buttons need a label.
-- Images: meaningful `alt`, or `alt=""` if decorative.
+- Images: meaningful `alt`, or `alt=""` if decorative. Accessible names, `alt` and `aria-label` text come from the strings source like any other text.
 - Color contrast at least 4.5:1 for text, 3:1 for UI components; don't convey meaning by color alone.
 - Announce dynamic changes (`aria-live`, `role="alert"`) for errors and async status.
 - Respect `prefers-reduced-motion`; no auto-playing motion/audio without controls.

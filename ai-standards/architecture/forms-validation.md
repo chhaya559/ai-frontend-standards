@@ -9,4 +9,5 @@
 - Validate on blur/submit by default, not on every keystroke, unless the design says otherwise.
 - Disable/guard submit while submitting to prevent double posts; show progress and success/failure.
 - Preserve user input on error. Don't clear the form unless submit succeeded.
+- Labels, placeholders, helper text and validation messages come from the project's strings source, never hardcoded.
 - Don't store sensitive fields (passwords, card data) in Redux or logs.

@@ -13,6 +13,8 @@ The AI reads this on every task, so keep each line factual and necessary.
 - HTTP client: <RTK Query | axios instance at src/...>
 - Tests: <Vitest | Jest> + <RTL>  | run: `<command>`
 - Package manager: <npm | yarn | pnpm>
+- Strings/i18n: <existing i18n lib | path to strings file | none yet (the AI will ask once, then record the answer here)>
+- Test location: <src/__tests__/ mirroring src/ (default) | other existing location: path>
 
 ## Commands
 - Lint: `<cmd>`   Typecheck: `<cmd>`   Test: `<cmd>`   Build: `<cmd>`
