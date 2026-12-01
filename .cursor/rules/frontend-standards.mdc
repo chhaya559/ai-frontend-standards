@@ -1,0 +1,6 @@
+---
+description: Frontend engineering standards (pointer to AGENTS.md)
+alwaysApply: true
+---
+
+Read and follow `AGENTS.md` in the project root. It is the single source of truth; load the `ai-standards/` files it indexes only when relevant to the task.
