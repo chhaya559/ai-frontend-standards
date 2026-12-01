@@ -1,26 +1,29 @@
 # AI Frontend Engineering Standards Kit
 
-Copy-in standards that make AI coding assistants (Claude Code, Cursor, Copilot, Windsurf, Codex, Antigravity, others) write consistent frontend code, ask instead of assuming, and reuse what already exists. Scope: JS/TS, React, React Native, CSS/SCSS/Tailwind, Redux Toolkit. No npm package or CLI; this repo is the source of truth.
+Copy-in standards that make AI coding assistants (Claude Code, Cursor, Copilot, Windsurf, Codex, Antigravity, others) write consistent frontend code, ask instead of assuming, and reuse what already exists. Scope: JS/TS, React, React Native, CSS/SCSS/Tailwind, Redux Toolkit. No npm package; this repo is the source of truth and `install.sh` is a plain shell script.
 
-## Install (about 5 minutes)
+## Install (one command)
 
-1. Copy into your project root:
-   - `AGENTS.md`
-   - the `ai-standards/` folder
-2. Copy the pointer file(s) for the tools your team uses:
+Scaffold your app first (`npm create vite@latest .`, `npx create-expo-app`, etc.), because scaffolders can delete files already in the folder. Then, inside the project:
 
-   | Tool | Copy |
-   |---|---|
-   | Claude Code | `CLAUDE.md` |
-   | Cursor | `.cursor/rules/frontend-standards.mdc` |
-   | GitHub Copilot | `.github/copilot-instructions.md` |
-   | Windsurf | `.windsurfrules` |
-   | Codex, Antigravity, and other tools that read `AGENTS.md` | nothing extra |
+```bash
+curl -fsSL https://raw.githubusercontent.com/chhaya559/ai-frontend-standards/main/install.sh | bash
+```
 
-   If your project already has one of these files, append the single pointer line instead of overwriting it.
-3. Fill in `ai-standards/PROJECT.md` (stack, commands, key paths, exceptions). This is the most valuable step; it saves the AI from rediscovering your setup every task.
-4. Delete rule files for tech you don't use (for example `react-native.md` in a web project) and remove their rows from the table in `AGENTS.md`.
-5. Commit and use your assistant as normal.
+It asks three questions with detected defaults (React Native? styling? which AI tools?), then:
+- copies `AGENTS.md` and only the rule files that match your stack
+- adds the pointer file for each tool you pick; existing files get one line appended, never overwritten
+- generates `ai-standards/PROJECT.md` from your `package.json`
+
+Afterwards: fix any `<fill in>` items in `ai-standards/PROJECT.md`, commit, and use your assistant as normal.
+
+Options for scripts/CI: `--yes` (accept defaults), `--tools=claude,cursor`, `--react-native=y|n`, `--styling=css|tailwind|both`, `--ref=<tag>`.
+**Update:** run the same command again. Rule files are refreshed; your `PROJECT.md` is kept.
+
+<details><summary>Manual install (no script)</summary>
+
+Copy `AGENTS.md` and `ai-standards/` into your project root, plus the pointer file for your tool (`CLAUDE.md`, `.cursor/rules/frontend-standards.mdc`, `.github/copilot-instructions.md` or `.windsurfrules`; Codex and Antigravity need none). Append the pointer line instead of overwriting existing files. Fill in `ai-standards/PROJECT.md`, delete unused rule files and their rows in the `AGENTS.md` table.
+</details>
 
 ## How it works
 
@@ -52,5 +55,5 @@ Ask the assistant: "Which standards files would you read to add a Redux-backed f
 ## Maintaining
 - Change a rule in one place only. Never copy rules into pointer files.
 - Keep rule files short (about 30 to 60 lines). If a rule is only relevant sometimes, give it its own file and an index row.
-- Update by re-copying `AGENTS.md` and `ai-standards/` (except your `PROJECT.md`).
+- Projects update by re-running `install.sh` (it keeps `PROJECT.md`).
 - Project-specific exceptions belong in `PROJECT.md`, not in edited rule files.
